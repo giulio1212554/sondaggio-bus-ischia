@@ -6,7 +6,7 @@
   <title>I bus a Ischia, come li vivi? – Sondaggio anonimo</title>
   <meta name="description" content="Sondaggio anonimo di 30 secondi sui bus di Ischia. Aiutaci a capire se serve un'app in tempo reale." />
 
-  <!-- Open Graph / WhatsApp / Instagram -->
+  <!-- Open Graph -->
   <meta property="og:title" content="I bus a Ischia, come li vivi?" />
   <meta property="og:description" content="Sondaggio anonimo, 30 secondi. Nessun dato personale. Aiutaci a capire se serve un'app per i bus in tempo reale." />
   <meta property="og:type" content="website" />
@@ -14,15 +14,21 @@
   <meta property="og:image" content="https://sondaggio-bus-ischia.vercel.app/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --blu-mare: #0a7ea4;
-      --blu-scuro: #065a78;
-      --giallo: #f5c518;
+      --blu-mare: #0b6e99;
+      --blu-scuro: #054a6e;
+      --azzurro: #3db8e0;
+      --giallo: #ffd60a;
+      --giallo-hot: #ffcc00;
       --bianco: #ffffff;
-      --grigio-chiaro: #f4f7f9;
-      --testo: #1a2b3c;
-      --ombra: 0 4px 20px rgba(10, 126, 164, 0.12);
+      --testo: #0d2b3e;
+      --vetro: rgba(255, 255, 255, 0.72);
+      --vetro-bordo: rgba(255, 255, 255, 0.45);
     }
 
     * {
@@ -32,28 +38,94 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      height: 100%;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(160deg, #e8f4f8 0%, #f0f9fc 100%);
+      font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(165deg, #0478a8 0%, #0a9bc4 35%, #4ec4e8 70%, #7dd3f0 100%);
       color: var(--testo);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      line-height: 1.45;
+      overflow-x: hidden;
+      position: relative;
     }
 
+    /* Onde stilizzate in basso */
+    .waves {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 180px;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .waves svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      animation: waveMove 12s linear infinite;
+    }
+
+    .waves svg:nth-child(2) {
+      animation-duration: 18s;
+      opacity: 0.5;
+      bottom: -10px;
+    }
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Forme morbide decorative */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .blob-1 {
+      width: 280px;
+      height: 280px;
+      background: #ffd60a;
+      top: -80px;
+      right: -60px;
+    }
+
+    .blob-2 {
+      width: 200px;
+      height: 200px;
+      background: #ff9f43;
+      bottom: 120px;
+      left: -80px;
+      opacity: 0.25;
+    }
+
+    /* Progress bar */
     .progress-wrap {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: var(--bianco);
-      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
-      padding: 12px 16px 10px;
+      z-index: 50;
+      padding: 14px 20px 10px;
+      background: rgba(5, 74, 110, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .progress-bar {
-      height: 6px;
-      background: #e0eef3;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.25);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -61,252 +133,454 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--blu-mare), #1a9bc4);
+      background: linear-gradient(90deg, var(--giallo), #ffe566);
       border-radius: 99px;
-      transition: width 0.35s ease;
+      transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 12px rgba(255, 214, 10, 0.6);
     }
 
     .progress-text {
       font-size: 12px;
-      color: #6b7c8a;
-      margin-top: 6px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 7px;
       text-align: center;
+      letter-spacing: 0.02em;
     }
 
     main {
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 20px 16px 28px;
-      max-width: 480px;
+      padding: 16px 16px 32px;
+      max-width: 440px;
       width: 100%;
       margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
 
+    /* Header iniziale */
     .header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .bus-icon {
+      font-size: 3.2rem;
+      line-height: 1;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: bounceSoft 2.5s ease-in-out infinite;
+    }
+
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
     .header h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--blu-scuro);
-      line-height: 1.25;
-      margin-bottom: 8px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
     }
 
     .header p {
-      font-size: 0.95rem;
-      color: #5a6d7a;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 500;
     }
 
+    /* Glass card */
     .card {
-      background: var(--bianco);
-      border-radius: 18px;
-      padding: 24px 20px;
-      box-shadow: var(--ombra);
+      background: var(--vetro);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--vetro-bordo);
+      border-radius: 24px;
+      padding: 26px 20px 22px;
+      box-shadow:
+        0 8px 32px rgba(5, 74, 110, 0.18),
+        0 2px 8px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
       display: none;
-      animation: fadeIn 0.3s ease;
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .card.active {
       display: block;
+      opacity: 1;
+      transform: translateX(0);
+      animation: slideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .card.exit {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(36px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .question-title {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 18px;
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 20px;
       color: var(--testo);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
     }
 
     .options {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .option {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border: 2px solid #e2eaf0;
-      border-radius: 14px;
-      background: var(--grigio-chiaro);
+      gap: 13px;
+      padding: 15px 16px;
+      border: 2px solid rgba(11, 110, 153, 0.12);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.55);
       cursor: pointer;
-      transition: all 0.2s ease;
-      font-size: 1rem;
-      font-weight: 500;
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 0.98rem;
+      font-weight: 600;
       text-align: left;
       width: 100%;
       color: var(--testo);
-      min-height: 52px;
+      min-height: 56px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .option:hover, .option:focus {
-      border-color: var(--blu-mare);
-      background: #eef7fb;
+    .option:active {
+      transform: scale(0.97);
+    }
+
+    .option:hover {
+      border-color: rgba(11, 110, 153, 0.35);
+      background: rgba(255, 255, 255, 0.85);
+      transform: translateY(-1px);
     }
 
     .option.selected {
-      border-color: var(--blu-mare);
-      background: #e0f2f8;
-      box-shadow: 0 0 0 3px rgba(10, 126, 164, 0.15);
+      border-color: var(--giallo-hot);
+      background: linear-gradient(135deg, #fff9e0 0%, #fff3b8 100%);
+      box-shadow:
+        0 0 0 3px rgba(255, 214, 10, 0.35),
+        0 6px 20px rgba(255, 204, 0, 0.25);
+      transform: scale(1.03);
+      color: #1a1a0a;
     }
 
-    .option input {
-      display: none;
+    .option .emoji {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      line-height: 1;
     }
 
     .option .check {
-      width: 22px;
-      height: 22px;
-      border: 2px solid #b0c4ce;
+      width: 24px;
+      height: 24px;
+      border: 2.5px solid rgba(11, 110, 153, 0.3);
       border-radius: 50%;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: all 0.2s;
+      margin-left: auto;
     }
 
     .option.selected .check {
-      border-color: var(--blu-mare);
-      background: var(--blu-mare);
+      border-color: var(--giallo-hot);
+      background: var(--giallo);
+      box-shadow: 0 0 8px rgba(255, 214, 10, 0.5);
     }
 
     .option.selected .check::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      background: white;
-      border-radius: 50%;
+      content: "✓";
+      color: #1a1a0a;
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .option.multi.selected .check {
-      border-radius: 6px;
+      border-radius: 7px;
     }
 
-    .option.multi.selected .check::after {
-      content: "✓";
-      color: white;
-      font-size: 13px;
-      font-weight: 700;
-      background: none;
-      width: auto;
-      height: auto;
-    }
-
+    /* Navigation */
     .nav {
       display: flex;
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 22px;
     }
 
     .btn {
       flex: 1;
-      padding: 15px 18px;
+      padding: 16px 18px;
       border: none;
-      border-radius: 14px;
+      border-radius: 16px;
+      font-family: inherit;
       font-size: 1.05rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
-      min-height: 54px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 56px;
     }
 
     .btn:disabled {
-      opacity: 0.45;
+      opacity: 0.4;
       cursor: not-allowed;
+      transform: none !important;
     }
 
     .btn-back {
-      background: #e8eef2;
-      color: #4a5c6a;
+      background: rgba(255, 255, 255, 0.35);
+      color: #fff;
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-back:not(:disabled):active {
+      transform: scale(0.96);
     }
 
     .btn-next {
-      background: var(--blu-mare);
-      color: white;
+      background: linear-gradient(135deg, var(--giallo) 0%, #ffcc00 100%);
+      color: #1a1a0a;
+      box-shadow: 0 4px 18px rgba(255, 204, 0, 0.4);
+    }
+
+    .btn-next:not(:disabled):hover {
+      box-shadow: 0 6px 24px rgba(255, 204, 0, 0.55);
+      transform: translateY(-2px);
     }
 
     .btn-next:not(:disabled):active {
-      background: var(--blu-scuro);
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     .btn-share {
-      background: #25D366;
+      background: linear-gradient(135deg, #25D366 0%, #1ebe57 100%);
       color: white;
       width: 100%;
-      margin-top: 16px;
+      margin-top: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+      font-size: 1.08rem;
     }
 
+    .btn-share:active {
+      transform: scale(0.97);
+    }
+
+    /* Thank you */
     .thank-you {
       text-align: center;
-      padding: 12px 4px;
+      padding: 16px 6px 8px;
     }
 
-    .thank-you .emoji {
-      font-size: 3rem;
-      margin-bottom: 12px;
+    .success-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25D366, #1ebe57);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.4);
+      animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .success-circle span {
+      font-size: 2.4rem;
+      color: white;
+      animation: checkPop 0.4s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes checkPop {
+      from {
+        transform: scale(0);
+      }
+      to {
+        transform: scale(1);
+      }
     }
 
     .thank-you h2 {
-      font-size: 1.45rem;
-      color: var(--blu-scuro);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--testo);
       margin-bottom: 10px;
     }
 
     .thank-you p {
-      color: #5a6d7a;
-      font-size: 1rem;
-      margin-bottom: 8px;
+      color: #3a5a6e;
+      font-size: 0.98rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      line-height: 1.4;
     }
 
     .already-done {
       text-align: center;
-      padding: 40px 16px;
+      padding: 28px 8px;
+    }
+
+    .already-done .emoji {
+      font-size: 3rem;
+      margin-bottom: 12px;
     }
 
     .already-done h2 {
-      color: var(--blu-scuro);
-      margin-bottom: 12px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--testo);
+      margin-bottom: 10px;
+    }
+
+    .already-done p {
+      color: #3a5a6e;
+      font-size: 0.98rem;
+      font-weight: 500;
+      margin-bottom: 8px;
     }
 
     .loading {
       display: none;
       text-align: center;
-      padding: 20px;
-      color: var(--blu-mare);
-      font-weight: 500;
+      padding: 16px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .loading span {
+      display: inline-block;
+      animation: pulse 1s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
     }
 
     .error-msg {
       display: none;
-      background: #fee2e2;
-      color: #b91c1c;
-      padding: 12px;
-      border-radius: 10px;
+      background: rgba(255, 80, 80, 0.9);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 12px;
       margin-top: 12px;
       font-size: 0.9rem;
       text-align: center;
+      font-weight: 500;
+    }
+
+    /* Intro splash before first question */
+    #intro.card.active {
+      text-align: center;
+      padding: 32px 22px 28px;
+    }
+
+    #intro .bus-big {
+      font-size: 4rem;
+      margin-bottom: 12px;
+      display: block;
+      animation: bounceSoft 2.5s ease-in-out infinite;
+    }
+
+    #intro h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--testo);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    #intro p {
+      color: #3a5a6e;
+      font-size: 0.98rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+
+    .btn-start {
+      background: linear-gradient(135deg, var(--giallo) 0%, #ffcc00 100%);
+      color: #1a1a0a;
+      width: 100%;
+      box-shadow: 0 6px 24px rgba(255, 204, 0, 0.45);
+      font-size: 1.1rem;
+    }
+
+    .btn-start:active {
+      transform: scale(0.97);
     }
   </style>
 </head>
 <body>
-  <div class="progress-wrap" id="progressWrap">
+  <!-- Blob decorativi -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- Onde -->
+  <div class="waves">
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <path fill="rgba(255,255,255,0.18)" d="M0,80 C240,160 480,20 720,80 C960,140 1200,40 1440,90 L1440,180 L0,180 Z"></path>
+      <path fill="rgba(255,255,255,0.12)" d="M0,100 C320,40 640,150 960,90 C1120,55 1280,110 1440,80 L1440,180 L0,180 Z"></path>
+    </svg>
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <path fill="rgba(255,255,255,0.1)" d="M0,60 C360,140 720,10 1080,70 C1260,100 1380,50 1440,65 L1440,180 L0,180 Z"></path>
+    </svg>
+  </div>
+
+  <div class="progress-wrap" id="progressWrap" style="display:none">
     <div class="progress-bar">
       <div class="progress-fill" id="progressFill"></div>
     </div>
@@ -314,124 +588,129 @@
   </div>
 
   <main>
-    <div class="header" id="header">
-      <h1>I bus a Ischia, come li vivi?</h1>
-      <p>Sondaggio anonimo, 30 secondi. Nessun dato personale.</p>
+    <!-- Intro -->
+    <div class="card active" id="intro">
+      <span class="bus-big">🚌</span>
+      <h2>I bus a Ischia,<br>come li vivi?</h2>
+      <p>Sondaggio anonimo, 30 secondi.<br>Nessun nome, nessuna email.<br>Aiutaci a capire se serve un’app in tempo reale.</p>
+      <button class="btn btn-start" id="btnStart">Inizia →</button>
     </div>
 
-    <!-- Schermata già risposto -->
+    <!-- Già risposto -->
     <div class="card" id="alreadyDone">
       <div class="already-done">
         <div class="emoji">✅</div>
         <h2>Hai già risposto</h2>
-        <p>Grazie! Dal tuo telefono hai già inviato le risposte. Se vuoi puoi condividere il sondaggio con amici e parenti.</p>
+        <p>Grazie! Dal tuo telefono hai già inviato le risposte.<br>Condividi il sondaggio con amici e parenti.</p>
         <button class="btn btn-share" id="shareAlready">
-          <span>Condividi su WhatsApp</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Condividi su WhatsApp
         </button>
       </div>
     </div>
 
     <!-- Domande -->
-    <div class="card active" id="q1">
+    <div class="card" id="q1">
       <div class="question-title">1. Sei residente a Ischia o turista?</div>
       <div class="options">
-        <button type="button" class="option" data-value="Residente"><span class="check"></span>Residente</button>
-        <button type="button" class="option" data-value="Turista"><span class="check"></span>Turista</button>
-        <button type="button" class="option" data-value="Lavoro a Ischia ma vivo fuori"><span class="check"></span>Lavoro a Ischia ma vivo fuori</button>
+        <button type="button" class="option" data-value="Residente"><span class="emoji">🏠</span>Residente<span class="check"></span></button>
+        <button type="button" class="option" data-value="Turista"><span class="emoji">🌴</span>Turista<span class="check"></span></button>
+        <button type="button" class="option" data-value="Lavoro a Ischia ma vivo fuori"><span class="emoji">💼</span>Lavoro a Ischia ma vivo fuori<span class="check"></span></button>
       </div>
     </div>
 
     <div class="card" id="q2">
       <div class="question-title">2. In che comune vivi o alloggi?</div>
       <div class="options">
-        <button type="button" class="option" data-value="Ischia Porto"><span class="check"></span>Ischia Porto</button>
-        <button type="button" class="option" data-value="Casamicciola"><span class="check"></span>Casamicciola</button>
-        <button type="button" class="option" data-value="Lacco Ameno"><span class="check"></span>Lacco Ameno</button>
-        <button type="button" class="option" data-value="Forio"><span class="check"></span>Forio</button>
-        <button type="button" class="option" data-value="Serrara Fontana"><span class="check"></span>Serrara Fontana</button>
-        <button type="button" class="option" data-value="Barano"><span class="check"></span>Barano</button>
+        <button type="button" class="option" data-value="Ischia Porto"><span class="emoji">⚓</span>Ischia Porto<span class="check"></span></button>
+        <button type="button" class="option" data-value="Casamicciola"><span class="emoji">♨️</span>Casamicciola<span class="check"></span></button>
+        <button type="button" class="option" data-value="Lacco Ameno"><span class="emoji">🪨</span>Lacco Ameno<span class="check"></span></button>
+        <button type="button" class="option" data-value="Forio"><span class="emoji">🌅</span>Forio<span class="check"></span></button>
+        <button type="button" class="option" data-value="Serrara Fontana"><span class="emoji">🌋</span>Serrara Fontana<span class="check"></span></button>
+        <button type="button" class="option" data-value="Barano"><span class="emoji">🏖️</span>Barano<span class="check"></span></button>
       </div>
     </div>
 
     <div class="card" id="q3">
       <div class="question-title">3. Quanto spesso prendi il bus?</div>
       <div class="options">
-        <button type="button" class="option" data-value="Ogni giorno"><span class="check"></span>Ogni giorno</button>
-        <button type="button" class="option" data-value="Qualche volta a settimana"><span class="check"></span>Qualche volta a settimana</button>
-        <button type="button" class="option" data-value="Raramente"><span class="check"></span>Raramente</button>
-        <button type="button" class="option" data-value="Mai"><span class="check"></span>Mai</button>
+        <button type="button" class="option" data-value="Ogni giorno"><span class="emoji">🔁</span>Ogni giorno<span class="check"></span></button>
+        <button type="button" class="option" data-value="Qualche volta a settimana"><span class="emoji">📅</span>Qualche volta a settimana<span class="check"></span></button>
+        <button type="button" class="option" data-value="Raramente"><span class="emoji">🤏</span>Raramente<span class="check"></span></button>
+        <button type="button" class="option" data-value="Mai"><span class="emoji">🚫</span>Mai<span class="check"></span></button>
       </div>
     </div>
 
     <div class="card" id="q4">
       <div class="question-title">4. Qual è il problema più grande?</div>
       <div class="options">
-        <button type="button" class="option" data-value="Non so quando passa davvero"><span class="check"></span>Non so quando passa davvero</button>
-        <button type="button" class="option" data-value="Ritardi"><span class="check"></span>Ritardi</button>
-        <button type="button" class="option" data-value="Non so che linea prendere"><span class="check"></span>Non so che linea prendere</button>
-        <button type="button" class="option" data-value="Fermate senza orari chiari"><span class="check"></span>Fermate senza orari chiari</button>
-        <button type="button" class="option" data-value="È troppo pieno"><span class="check"></span>È troppo pieno</button>
+        <button type="button" class="option" data-value="Non so quando passa davvero"><span class="emoji">❓</span>Non so quando passa davvero<span class="check"></span></button>
+        <button type="button" class="option" data-value="Ritardi"><span class="emoji">⏰</span>Ritardi<span class="check"></span></button>
+        <button type="button" class="option" data-value="Non so che linea prendere"><span class="emoji">🗺️</span>Non so che linea prendere<span class="check"></span></button>
+        <button type="button" class="option" data-value="Fermate senza orari chiari"><span class="emoji">🪧</span>Fermate senza orari chiari<span class="check"></span></button>
+        <button type="button" class="option" data-value="È troppo pieno"><span class="emoji">👥</span>È troppo pieno<span class="check"></span></button>
       </div>
     </div>
 
     <div class="card" id="q5">
       <div class="question-title">5. Ti è mai capitato di perdere un bus o aspettare più di 20 minuti senza sapere se passava?</div>
       <div class="options">
-        <button type="button" class="option" data-value="Sì, spesso"><span class="check"></span>Sì, spesso</button>
-        <button type="button" class="option" data-value="Sì, qualche volta"><span class="check"></span>Sì, qualche volta</button>
-        <button type="button" class="option" data-value="No"><span class="check"></span>No</button>
+        <button type="button" class="option" data-value="Sì, spesso"><span class="emoji">😤</span>Sì, spesso<span class="check"></span></button>
+        <button type="button" class="option" data-value="Sì, qualche volta"><span class="emoji">😕</span>Sì, qualche volta<span class="check"></span></button>
+        <button type="button" class="option" data-value="No"><span class="emoji">😎</span>No<span class="check"></span></button>
       </div>
     </div>
 
     <div class="card" id="q6">
-      <div class="question-title">6. Se ci fosse un'app gratuita che mostra il bus in tempo reale sulla mappa, la useresti?</div>
+      <div class="question-title">6. Se ci fosse un’app gratuita che mostra il bus in tempo reale sulla mappa, la useresti?</div>
       <div class="options">
-        <button type="button" class="option" data-value="Sì, sicuro"><span class="check"></span>Sì, sicuro</button>
-        <button type="button" class="option" data-value="Forse"><span class="check"></span>Forse</button>
-        <button type="button" class="option" data-value="No"><span class="check"></span>No</button>
+        <button type="button" class="option" data-value="Sì, sicuro"><span class="emoji">🔥</span>Sì, sicuro<span class="check"></span></button>
+        <button type="button" class="option" data-value="Forse"><span class="emoji">🤔</span>Forse<span class="check"></span></button>
+        <button type="button" class="option" data-value="No"><span class="emoji">🙅</span>No<span class="check"></span></button>
       </div>
     </div>
 
     <div class="card" id="q7">
-      <div class="question-title">7. Cosa vorresti di più nell'app? (puoi scegliere più opzioni)</div>
+      <div class="question-title">7. Cosa vorresti di più nell’app? <span style="font-weight:500;font-size:0.9rem;opacity:0.75">(puoi sceglierne più di una)</span></div>
       <div class="options">
-        <button type="button" class="option multi" data-value="Posizione live del bus"><span class="check"></span>Posizione live del bus</button>
-        <button type="button" class="option multi" data-value="Orari veri di arrivo"><span class="check"></span>Orari veri di arrivo</button>
-        <button type="button" class="option multi" data-value="Linee e fermate sulla mappa"><span class="check"></span>Linee e fermate sulla mappa</button>
-        <button type="button" class="option multi" data-value="Avvisi di ritardo"><span class="check"></span>Avvisi di ritardo</button>
-        <button type="button" class="option multi" data-value="In inglese e altre lingue"><span class="check"></span>In inglese e altre lingue</button>
+        <button type="button" class="option multi" data-value="Posizione live del bus"><span class="emoji">📍</span>Posizione live del bus<span class="check"></span></button>
+        <button type="button" class="option multi" data-value="Orari veri di arrivo"><span class="emoji">⏱️</span>Orari veri di arrivo<span class="check"></span></button>
+        <button type="button" class="option multi" data-value="Linee e fermate sulla mappa"><span class="emoji">🗺️</span>Linee e fermate sulla mappa<span class="check"></span></button>
+        <button type="button" class="option multi" data-value="Avvisi di ritardo"><span class="emoji">🔔</span>Avvisi di ritardo<span class="check"></span></button>
+        <button type="button" class="option multi" data-value="In inglese e altre lingue"><span class="emoji">🌍</span>In inglese e altre lingue<span class="check"></span></button>
       </div>
     </div>
 
     <div class="card" id="q8">
       <div class="question-title">8. Quanti anni hai?</div>
       <div class="options">
-        <button type="button" class="option" data-value="Meno di 18"><span class="check"></span>Meno di 18</button>
-        <button type="button" class="option" data-value="18-30"><span class="check"></span>18-30</button>
-        <button type="button" class="option" data-value="31-50"><span class="check"></span>31-50</button>
-        <button type="button" class="option" data-value="Più di 50"><span class="check"></span>Più di 50</button>
+        <button type="button" class="option" data-value="Meno di 18"><span class="emoji">🎒</span>Meno di 18<span class="check"></span></button>
+        <button type="button" class="option" data-value="18-30"><span class="emoji">✨</span>18-30<span class="check"></span></button>
+        <button type="button" class="option" data-value="31-50"><span class="emoji">💪</span>31-50<span class="check"></span></button>
+        <button type="button" class="option" data-value="Più di 50"><span class="emoji">🌟</span>Più di 50<span class="check"></span></button>
       </div>
     </div>
 
-    <!-- Ringraziamento -->
+    <!-- Grazie -->
     <div class="card" id="thanks">
       <div class="thank-you">
-        <div class="emoji">🙏</div>
+        <div class="success-circle"><span>✓</span></div>
         <h2>Grazie mille!</h2>
-        <p>Le tue risposte ci aiutano a capire se serve davvero un'app per i bus di Ischia.</p>
-        <p>Condividi il sondaggio con chi prende il bus sull'isola.</p>
+        <p>Le tue risposte ci aiutano a capire se serve davvero un’app per i bus di Ischia.</p>
+        <p>Condividi il sondaggio con chi prende il bus sull’isola 🚌</p>
         <button class="btn btn-share" id="shareBtn">
-          <span>Condividi su WhatsApp</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Condividi su WhatsApp
         </button>
       </div>
     </div>
 
-    <div class="loading" id="loading">Invio in corso...</div>
+    <div class="loading" id="loading"><span>Invio in corso...</span></div>
     <div class="error-msg" id="errorMsg">Si è verificato un problema. Riprova tra poco.</div>
 
-    <div class="nav" id="nav">
-      <button class="btn btn-back" id="btnBack" disabled>Indietro</button>
-      <button class="btn btn-next" id="btnNext" disabled>Avanti</button>
+    <div class="nav" id="nav" style="display:none">
+      <button class="btn btn-back" id="btnBack" disabled>← Indietro</button>
+      <button class="btn btn-next" id="btnNext" disabled>Avanti →</button>
     </div>
   </main>
 
@@ -443,19 +722,19 @@
     // ============================================================
 
     const TOTAL_Q = 8;
-    let current = 1;
+    let current = 0; // 0 = intro
     const answers = {};
 
+    const progressWrap = document.getElementById("progressWrap");
     const progressFill = document.getElementById("progressFill");
     const progressText = document.getElementById("progressText");
     const btnBack = document.getElementById("btnBack");
     const btnNext = document.getElementById("btnNext");
     const nav = document.getElementById("nav");
-    const header = document.getElementById("header");
     const loading = document.getElementById("loading");
     const errorMsg = document.getElementById("errorMsg");
 
-    // Controlla se ha già risposto
+    // Già risposto?
     if (localStorage.getItem("sondaggio_bus_ischia_done") === "1") {
       showAlreadyDone();
     }
@@ -463,52 +742,77 @@
     function showAlreadyDone() {
       document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
       document.getElementById("alreadyDone").classList.add("active");
-      header.style.display = "none";
       nav.style.display = "none";
-      document.getElementById("progressWrap").style.display = "none";
+      progressWrap.style.display = "none";
       document.getElementById("shareAlready").onclick = shareWhatsApp;
     }
 
     function updateProgress() {
+      if (current < 1 || current > TOTAL_Q) {
+        progressWrap.style.display = current > TOTAL_Q ? "block" : "none";
+        if (current > TOTAL_Q) {
+          progressFill.style.width = "100%";
+          progressText.textContent = "Completato ✨";
+        }
+        return;
+      }
+      progressWrap.style.display = "block";
       const pct = ((current - 1) / TOTAL_Q) * 100;
       progressFill.style.width = pct + "%";
-      progressText.textContent = current <= TOTAL_Q ? `Domanda ${current} di ${TOTAL_Q}` : "Completato";
+      progressText.textContent = `Domanda ${current} di ${TOTAL_Q}`;
     }
 
-    function showQuestion(n) {
-      document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
-      if (n <= TOTAL_Q) {
-        document.getElementById("q" + n).classList.add("active");
-        header.style.display = "block";
-        nav.style.display = "flex";
-      } else {
-        document.getElementById("thanks").classList.add("active");
-        header.style.display = "none";
-        nav.style.display = "none";
-        progressFill.style.width = "100%";
-        progressText.textContent = "Completato";
-      }
+    function showScreen(id) {
+      const cards = document.querySelectorAll(".card");
+      cards.forEach(c => {
+        if (c.classList.contains("active")) {
+          c.classList.add("exit");
+          setTimeout(() => {
+            c.classList.remove("active", "exit");
+          }, 280);
+        } else {
+          c.classList.remove("active");
+        }
+      });
+
+      setTimeout(() => {
+        const target = document.getElementById(id);
+        target.classList.add("active");
+      }, 290);
+    }
+
+    function goToQuestion(n) {
       current = n;
+      if (n === 0) {
+        showScreen("intro");
+        nav.style.display = "none";
+        progressWrap.style.display = "none";
+      } else if (n >= 1 && n <= TOTAL_Q) {
+        showScreen("q" + n);
+        nav.style.display = "flex";
+        btnBack.disabled = n === 1;
+        updateNextButton();
+      } else {
+        showScreen("thanks");
+        nav.style.display = "none";
+      }
       updateProgress();
-      btnBack.disabled = n === 1;
-      updateNextButton();
     }
 
     function updateNextButton() {
       if (current === 7) {
-        // multi-select: almeno una scelta
         const selected = document.querySelectorAll("#q7 .option.selected");
         btnNext.disabled = selected.length === 0;
-        btnNext.textContent = "Invia";
-      } else if (current <= TOTAL_Q) {
+        btnNext.textContent = "Invia →";
+      } else if (current >= 1 && current <= TOTAL_Q) {
         const card = document.getElementById("q" + current);
         const selected = card.querySelector(".option.selected");
         btnNext.disabled = !selected;
-        btnNext.textContent = current === TOTAL_Q ? "Invia" : "Avanti";
+        btnNext.textContent = current === TOTAL_Q ? "Invia →" : "Avanti →";
       }
     }
 
-    // Click sulle opzioni
+    // Opzioni
     document.querySelectorAll(".option").forEach(btn => {
       btn.addEventListener("click", () => {
         const card = btn.closest(".card");
@@ -524,24 +828,27 @@
       });
     });
 
+    document.getElementById("btnStart").addEventListener("click", () => {
+      goToQuestion(1);
+    });
+
     btnBack.addEventListener("click", () => {
-      if (current > 1) showQuestion(current - 1);
+      if (current > 1) goToQuestion(current - 1);
     });
 
     btnNext.addEventListener("click", () => {
-      // Salva risposta corrente
+      // Salva risposta
       if (current === 7) {
         const selected = Array.from(document.querySelectorAll("#q7 .option.selected")).map(o => o.dataset.value);
         answers.q7 = selected.join(", ");
-      } else if (current <= TOTAL_Q) {
+      } else if (current >= 1 && current <= TOTAL_Q) {
         const selected = document.querySelector("#q" + current + " .option.selected");
         if (selected) answers["q" + current] = selected.dataset.value;
       }
 
       if (current < TOTAL_Q) {
-        showQuestion(current + 1);
+        goToQuestion(current + 1);
       } else {
-        // Ultima domanda → invia
         submitAnswers();
       }
     });
@@ -563,7 +870,6 @@
         q8: answers.q8 || ""
       };
 
-      // no-cors per evitare errori CORS con Google Apps Script
       fetch(SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
@@ -573,25 +879,21 @@
       .then(() => {
         localStorage.setItem("sondaggio_bus_ischia_done", "1");
         loading.style.display = "none";
-        showQuestion(TOTAL_Q + 1);
+        goToQuestion(TOTAL_Q + 1);
       })
       .catch(() => {
-        // Anche in caso di errore di rete, mostriamo grazie (no-cors non dà risposta leggibile)
         localStorage.setItem("sondaggio_bus_ischia_done", "1");
         loading.style.display = "none";
-        showQuestion(TOTAL_Q + 1);
+        goToQuestion(TOTAL_Q + 1);
       });
     }
 
     function shareWhatsApp() {
-      const text = encodeURIComponent("I bus a Ischia, come li vivi?\nSondaggio anonimo di 30 secondi:\nhttps://sondaggio-bus-ischia.vercel.app");
+      const text = encodeURIComponent("I bus a Ischia, come li vivi? 🚌\nSondaggio anonimo di 30 secondi:\nhttps://sondaggio-bus-ischia.vercel.app");
       window.open("https://wa.me/?text=" + text, "_blank");
     }
 
     document.getElementById("shareBtn").addEventListener("click", shareWhatsApp);
-
-    // Init
-    updateProgress();
   </script>
 </body>
 </html>
