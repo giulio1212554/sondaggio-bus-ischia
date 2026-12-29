@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>I bus a Ischia, come li vivi? – Sondaggio anonimo</title>
+  <meta name="description" content="Sondaggio anonimo di 30 secondi sui bus di Ischia. Aiutaci a capire se serve un'app in tempo reale." />
+
+  <!-- Open Graph / WhatsApp / Instagram -->
+  <meta property="og:title" content="I bus a Ischia, come li vivi?" />
+  <meta property="og:description" content="Sondaggio anonimo, 30 secondi. Nessun dato personale. Aiutaci a capire se serve un'app per i bus in tempo reale." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sondaggio-bus-ischia.vercel.app" />
+  <meta property="og:image" content="https://sondaggio-bus-ischia.vercel.app/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      --blu-mare: #0a7ea4;
+      --blu-scuro: #065a78;
+      --giallo: #f5c518;
+      --bianco: #ffffff;
+      --grigio-chiaro: #f4f7f9;
+      --testo: #1a2b3c;
+      --ombra: 0 4px 20px rgba(10, 126, 164, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, #e8f4f8 0%, #f0f9fc 100%);
+      color: var(--testo);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+    }
+
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bianco);
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+      padding: 12px 16px 10px;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: #e0eef3;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blu-mare), #1a9bc4);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-text {
+      font-size: 12px;
+      color: #6b7c8a;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px 28px;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--blu-scuro);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      color: #5a6d7a;
+    }
+
+    .card {
+      background: var(--bianco);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: var(--ombra);
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .card.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: var(--testo);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 2px solid #e2eaf0;
+      border-radius: 14px;
+      background: var(--grigio-chiaro);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: left;
+      width: 100%;
+      color: var(--testo);
+      min-height: 52px;
+    }
+
+    .option:hover, .option:focus {
+      border-color: var(--blu-mare);
+      background: #eef7fb;
+    }
+
+    .option.selected {
+      border-color: var(--blu-mare);
+      background: #e0f2f8;
+      box-shadow: 0 0 0 3px rgba(10, 126, 164, 0.15);
+    }
+
+    .option input {
+      display: none;
+    }
+
+    .option .check {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #b0c4ce;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .option.selected .check {
+      border-color: var(--blu-mare);
+      background: var(--blu-mare);
+    }
+
+    .option.selected .check::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .option.multi.selected .check {
+      border-radius: 6px;
+    }
+
+    .option.multi.selected .check::after {
+      content: "✓";
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      background: none;
+      width: auto;
+      height: auto;
+    }
+
+    .nav {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-height: 54px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-back {
+      background: #e8eef2;
+      color: #4a5c6a;
+    }
+
+    .btn-next {
+      background: var(--blu-mare);
+      color: white;
+    }
+
+    .btn-next:not(:disabled):active {
+      background: var(--blu-scuro);
+      transform: scale(0.98);
+    }
+
+    .btn-share {
+      background: #25D366;
+      color: white;
+      width: 100%;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .thank-you {
+      text-align: center;
+      padding: 12px 4px;
+    }
+
+    .thank-you .emoji {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .thank-you h2 {
+      font-size: 1.45rem;
+      color: var(--blu-scuro);
+      margin-bottom: 10px;
+    }
+
+    .thank-you p {
+      color: #5a6d7a;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .already-done {
+      text-align: center;
+      padding: 40px 16px;
+    }
+
+    .already-done h2 {
+      color: var(--blu-scuro);
+      margin-bottom: 12px;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      color: var(--blu-mare);
+      font-weight: 500;
+    }
+
+    .error-msg {
+      display: none;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText">Domanda 1 di 8</div>
+  </div>
+
+  <main>
+    <div class="header" id="header">
+      <h1>I bus a Ischia, come li vivi?</h1>
+      <p>Sondaggio anonimo, 30 secondi. Nessun dato personale.</p>
+    </div>
+
+    <!-- Schermata già risposto -->
+    <div class="card" id="alreadyDone">
+      <div class="already-done">
+        <div class="emoji">✅</div>
+        <h2>Hai già risposto</h2>
+        <p>Grazie! Dal tuo telefono hai già inviato le risposte. Se vuoi puoi condividere il sondaggio con amici e parenti.</p>
+        <button class="btn btn-share" id="shareAlready">
+          <span>Condividi su WhatsApp</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Domande -->
+    <div class="card active" id="q1">
+      <div class="question-title">1. Sei residente a Ischia o turista?</div>
+      <div class="options">
+        <button type="button" class="option" data-value="Residente"><span class="check"></span>Residente</button>
+        <button type="button" class="option" data-value="Turista"><span class="check"></span>Turista</button>
+        <button type="button" class="option" data-value="Lavoro a Ischia ma vivo fuori"><span class="check"></span>Lavoro a Ischia ma vivo fuori</button>
+      </div>
+    </div>
+
+    <div class="card" id="q2">
+      <div class="question-title">2. In che comune vivi o alloggi?</div>
+      <div class="options">
+        <button type="button" class="option" data-value="Ischia Porto"><span class="check"></span>Ischia Porto</button>
+        <button type="button" class="option" data-value="Casamicciola"><span class="check"></span>Casamicciola</button>
+        <button type="button" class="option" data-value="Lacco Ameno"><span class="check"></span>Lacco Ameno</button>
+        <button type="button" class="option" data-value="Forio"><span class="check"></span>Forio</button>
+        <button type="button" class="option" data-value="Serrara Fontana"><span class="check"></span>Serrara Fontana</button>
+        <button type="button" class="option" data-value="Barano"><span class="check"></span>Barano</button>
+      </div>
+    </div>
+
+    <div class="card" id="q3">
+      <div class="question-title">3. Quanto spesso prendi il bus?</div>
+      <div class="options">
+        <button type="button" class="option" data-value="Ogni giorno"><span class="check"></span>Ogni giorno</button>
+        <button type="button" class="option" data-value="Qualche volta a settimana"><span class="check"></span>Qualche volta a settimana</button>
+        <button type="button" class="option" data-value="Raramente"><span class="check"></span>Raramente</button>
+        <button type="button" class="option" data-value="Mai"><span class="check"></span>Mai</button>
+      </div>
+    </div>
+
+    <div class="card" id="q4">
+      <div class="question-title">4. Qual è il problema più grande?</div>
+      <div class="options">
+        <button type="button" class="option" data-value="Non so quando passa davvero"><span class="check"></span>Non so quando passa davvero</button>
+        <button type="button" class="option" data-value="Ritardi"><span class="check"></span>Ritardi</button>
+        <button type="button" class="option" data-value="Non so che linea prendere"><span class="check"></span>Non so che linea prendere</button>
+        <button type="button" class="option" data-value="Fermate senza orari chiari"><span class="check"></span>Fermate senza orari chiari</button>
+        <button type="button" class="option" data-value="È troppo pieno"><span class="check"></span>È troppo pieno</button>
+      </div>
+    </div>
+
+    <div class="card" id="q5">
+      <div class="question-title">5. Ti è mai capitato di perdere un bus o aspettare più di 20 minuti senza sapere se passava?</div>
+      <div class="options">
+        <button type="button" class="option" data-value="Sì, spesso"><span class="check"></span>Sì, spesso</button>
+        <button type="button" class="option" data-value="Sì, qualche volta"><span class="check"></span>Sì, qualche volta</button>
+        <button type="button" class="option" data-value="No"><span class="check"></span>No</button>
+      </div>
+    </div>
+
+    <div class="card" id="q6">
+      <div class="question-title">6. Se ci fosse un'app gratuita che mostra il bus in tempo reale sulla mappa, la useresti?</div>
+      <div class="options">
+        <button type="button" class="option" data-value="Sì, sicuro"><span class="check"></span>Sì, sicuro</button>
+        <button type="button" class="option" data-value="Forse"><span class="check"></span>Forse</button>
+        <button type="button" class="option" data-value="No"><span class="check"></span>No</button>
+      </div>
+    </div>
+
+    <div class="card" id="q7">
+      <div class="question-title">7. Cosa vorresti di più nell'app? (puoi scegliere più opzioni)</div>
+      <div class="options">
+        <button type="button" class="option multi" data-value="Posizione live del bus"><span class="check"></span>Posizione live del bus</button>
+        <button type="button" class="option multi" data-value="Orari veri di arrivo"><span class="check"></span>Orari veri di arrivo</button>
+        <button type="button" class="option multi" data-value="Linee e fermate sulla mappa"><span class="check"></span>Linee e fermate sulla mappa</button>
+        <button type="button" class="option multi" data-value="Avvisi di ritardo"><span class="check"></span>Avvisi di ritardo</button>
+        <button type="button" class="option multi" data-value="In inglese e altre lingue"><span class="check"></span>In inglese e altre lingue</button>
+      </div>
+    </div>
+
+    <div class="card" id="q8">
+      <div class="question-title">8. Quanti anni hai?</div>
+      <div class="options">
+        <button type="button" class="option" data-value="Meno di 18"><span class="check"></span>Meno di 18</button>
+        <button type="button" class="option" data-value="18-30"><span class="check"></span>18-30</button>
+        <button type="button" class="option" data-value="31-50"><span class="check"></span>31-50</button>
+        <button type="button" class="option" data-value="Più di 50"><span class="check"></span>Più di 50</button>
+      </div>
+    </div>
+
+    <!-- Ringraziamento -->
+    <div class="card" id="thanks">
+      <div class="thank-you">
+        <div class="emoji">🙏</div>
+        <h2>Grazie mille!</h2>
+        <p>Le tue risposte ci aiutano a capire se serve davvero un'app per i bus di Ischia.</p>
+        <p>Condividi il sondaggio con chi prende il bus sull'isola.</p>
+        <button class="btn btn-share" id="shareBtn">
+          <span>Condividi su WhatsApp</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="loading" id="loading">Invio in corso...</div>
+    <div class="error-msg" id="errorMsg">Si è verificato un problema. Riprova tra poco.</div>
+
+    <div class="nav" id="nav">
+      <button class="btn btn-back" id="btnBack" disabled>Indietro</button>
+      <button class="btn btn-next" id="btnNext" disabled>Avanti</button>
+    </div>
+  </main>
+
+  <script>
+    // ============================================================
+    // INCOLLA QUI L'URL DEL TUO GOOGLE APPS SCRIPT
+    // ============================================================
+    const SCRIPT_URL = "INCOLLA_QUI_URL";
+    // ============================================================
+
+    const TOTAL_Q = 8;
+    let current = 1;
+    const answers = {};
+
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const btnBack = document.getElementById("btnBack");
+    const btnNext = document.getElementById("btnNext");
+    const nav = document.getElementById("nav");
+    const header = document.getElementById("header");
+    const loading = document.getElementById("loading");
+    const errorMsg = document.getElementById("errorMsg");
+
+    // Controlla se ha già risposto
+    if (localStorage.getItem("sondaggio_bus_ischia_done") === "1") {
+      showAlreadyDone();
+    }
+
+    function showAlreadyDone() {
+      document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
+      document.getElementById("alreadyDone").classList.add("active");
+      header.style.display = "none";
+      nav.style.display = "none";
+      document.getElementById("progressWrap").style.display = "none";
+      document.getElementById("shareAlready").onclick = shareWhatsApp;
+    }
+
+    function updateProgress() {
+      const pct = ((current - 1) / TOTAL_Q) * 100;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = current <= TOTAL_Q ? `Domanda ${current} di ${TOTAL_Q}` : "Completato";
+    }
+
+    function showQuestion(n) {
+      document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
+      if (n <= TOTAL_Q) {
+        document.getElementById("q" + n).classList.add("active");
+        header.style.display = "block";
+        nav.style.display = "flex";
+      } else {
+        document.getElementById("thanks").classList.add("active");
+        header.style.display = "none";
+        nav.style.display = "none";
+        progressFill.style.width = "100%";
+        progressText.textContent = "Completato";
+      }
+      current = n;
+      updateProgress();
+      btnBack.disabled = n === 1;
+      updateNextButton();
+    }
+
+    function updateNextButton() {
+      if (current === 7) {
+        // multi-select: almeno una scelta
+        const selected = document.querySelectorAll("#q7 .option.selected");
+        btnNext.disabled = selected.length === 0;
+        btnNext.textContent = "Invia";
+      } else if (current <= TOTAL_Q) {
+        const card = document.getElementById("q" + current);
+        const selected = card.querySelector(".option.selected");
+        btnNext.disabled = !selected;
+        btnNext.textContent = current === TOTAL_Q ? "Invia" : "Avanti";
+      }
+    }
+
+    // Click sulle opzioni
+    document.querySelectorAll(".option").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".card");
+        const isMulti = btn.classList.contains("multi");
+
+        if (isMulti) {
+          btn.classList.toggle("selected");
+        } else {
+          card.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+          btn.classList.add("selected");
+        }
+        updateNextButton();
+      });
+    });
+
+    btnBack.addEventListener("click", () => {
+      if (current > 1) showQuestion(current - 1);
+    });
+
+    btnNext.addEventListener("click", () => {
+      // Salva risposta corrente
+      if (current === 7) {
+        const selected = Array.from(document.querySelectorAll("#q7 .option.selected")).map(o => o.dataset.value);
+        answers.q7 = selected.join(", ");
+      } else if (current <= TOTAL_Q) {
+        const selected = document.querySelector("#q" + current + " .option.selected");
+        if (selected) answers["q" + current] = selected.dataset.value;
+      }
+
+      if (current < TOTAL_Q) {
+        showQuestion(current + 1);
+      } else {
+        // Ultima domanda → invia
+        submitAnswers();
+      }
+    });
+
+    function submitAnswers() {
+      btnNext.disabled = true;
+      loading.style.display = "block";
+      errorMsg.style.display = "none";
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        q1: answers.q1 || "",
+        q2: answers.q2 || "",
+        q3: answers.q3 || "",
+        q4: answers.q4 || "",
+        q5: answers.q5 || "",
+        q6: answers.q6 || "",
+        q7: answers.q7 || "",
+        q8: answers.q8 || ""
+      };
+
+      // no-cors per evitare errori CORS con Google Apps Script
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        localStorage.setItem("sondaggio_bus_ischia_done", "1");
+        loading.style.display = "none";
+        showQuestion(TOTAL_Q + 1);
+      })
+      .catch(() => {
+        // Anche in caso di errore di rete, mostriamo grazie (no-cors non dà risposta leggibile)
+        localStorage.setItem("sondaggio_bus_ischia_done", "1");
+        loading.style.display = "none";
+        showQuestion(TOTAL_Q + 1);
+      });
+    }
+
+    function shareWhatsApp() {
+      const text = encodeURIComponent("I bus a Ischia, come li vivi?\nSondaggio anonimo di 30 secondi:\nhttps://sondaggio-bus-ischia.vercel.app");
+      window.open("https://wa.me/?text=" + text, "_blank");
+    }
+
+    document.getElementById("shareBtn").addEventListener("click", shareWhatsApp);
+
+    // Init
+    updateProgress();
+  </script>
+</body>
+</html>
